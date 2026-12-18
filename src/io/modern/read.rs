@@ -289,7 +289,7 @@ impl<'b, R: ModernRead<'b>, E: ByteOrder> TableReader<R, E> {
         // where rows start.
         let row_hash_table = {
             let hashes_len = hdr
-                .row_length
+                .rows
                 .min(hdr.offset_row.saturating_sub(hdr.offset_hash) / 8);
             let mut row_hash_table = Vec::with_capacity(hashes_len);
             let mut reader = Cursor::new(&table_data.data[hdr.offset_hash..]);
